@@ -1,7 +1,7 @@
-export default function Greeting(){
+export default function Greeting({name}){
     return(
         <>
-        <h1>Hello greeting</h1>
+        <h1>Hello, {name}</h1>
         </>
     );
 }

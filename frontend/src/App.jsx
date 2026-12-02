@@ -6,13 +6,16 @@ import Paragraph from './components/text/paragraph';
 import Grid from './components/Gird/Gird';
 import Footer from './components/footer/Footer';
 import Imagess from './components/Imagess/Imagess';
+import Information from './components/text/Information';
 import './App.css';
 
-function App() {
+function App(){
+const name = "Alice";
   return (
     <>
     <Header />
-    <Greeting />
+    <Greeting  name={name}/>
+    <Information name="John" age={30} />
     {/*self closed */}
     <div className='flex flex-row justify-center gap-10'>
     <ClickMe />
