@@ -1,8 +1,8 @@
 import {AppBar,Toolbar,Typography} from '@mui/material';
 export default function Header() {
     return (
-        <AppBar>
-            <Toolbar>
+        <AppBar sx={{backgroundColor:"pink",color:"black"}}>
+            <Toolbar sx={{gap:3,flexwrap:"wrap"}}>
                 <Typography variant="body1">Home</Typography>
                 <Typography variant="body1">About</Typography>
                 <Typography variant="body1">Contact</Typography>
