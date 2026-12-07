@@ -1,11 +1,9 @@
-import Test from "./components/Test";
-import Greeting from './components/Gretting/Greeting';
+import Header from './components/Mui-ux/Header';
 
 function App() {
     return (
         <>
-            <Test />
-            <Greeting />
+            <Header />
         </>
     );
 }
