@@ -1,16 +1,15 @@
-import Header from './components/Mui-ux/Header';
-import Home from './components/Mui-ux/Home';
-import Card from './components/Mui-ux/Cards';
-import Papers from './components/Mui-ux/Papers';
-import Tables from './components/Mui-ux/Tables';
+import Home from "./Pages/Home";
+import Contact from "./components/Contact/Contact";
+import {Routes, Route} from "react-router-dom";
 function App() {
     return (
         <>
-          <Header /> 
-            {/*<Home />*/}
-            <Card />
-            <Papers />
-            <Tables />
+            
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/contact" element={<Contact />} />
+            </Routes>
+
         </>
     );
 }
