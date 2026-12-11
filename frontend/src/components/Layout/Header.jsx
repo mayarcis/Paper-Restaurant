@@ -1,4 +1,4 @@
-import { AppBar, Box, Toolbar, Typography, IconButton } from "@mui/material";
+import { AppBar, Box, Toolbar, Typography, IconButton, Menu, MenuList } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
 export default function Header() {
@@ -14,17 +14,11 @@ export default function Header() {
                 </Box>
 
                 <Box>
-                    <IconButton sx={{ color: "white" }} onClick={() => navigate("/")}>
-                        Home
-                    </IconButton>
-
-                    <IconButton sx={{ color: "primary" }} onClick={() => navigate("/contact")}>
-                        Contact
-                    </IconButton>
-
-                    <IconButton sx={{ color: "red" }} onClick={() => navigate("/about")}>
-                        About
-                    </IconButton>
+                    <Menu>
+                        <MenuItem onClick={() => navigate("/")}>Home</MenuItem>
+                        <MenuItem onClick={() => navigate("/contact")}>Contact</MenuItem>
+                        <MenuItem onClick={() => navigate("/about")}>About</MenuItem>
+                    </Menu>
                 </Box>
 
             </Toolbar>
