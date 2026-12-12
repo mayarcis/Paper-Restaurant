@@ -1,39 +1,87 @@
+
 import { Link } from "react-router-dom";
-import { Container, Paper, Typography, Divider, TextField, Button, Box } from "@mui/material";
+import { Container, Paper, Typography, Divider, TextField, Button, Box, Alert } from "@mui/material";
+import { useState } from "react";
+import toast from "react-hot-toast";
 
 export default function Register() {
-  return (
-    <>
-      <Container sx={{ my: "auto" }}>
-        <Paper
-          elevation={4}
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 3,
-            p: 4,
-          }}
-        >
-          <Typography variant="h2" sx={{ color: "primary.main" }}>
-            Sign Up
-          </Typography>
+    const [userData, setUserData] = useState({
+        name: "",
+        email: "",
+        password: "",
+        confirmPassword: ""
+    });
+    const handelSubmit=()=>{toast.success("Saved");
+        //reset data
+        setUserData({
+        name: "",
+        email: "",
+        password: "",
+        confirmPassword: ""
 
-          <Divider>Continue your journy</Divider>
+    });
+}
+    
+    
+    
+  
 
-          {/* inputs */}
-          <TextField label="Enter Your Name" type="text" />
-          <TextField label="Enter Your Email" type="email" />
-          <TextField label="Enter Your Password" type="password" />
-          <TextField label="Confirm Your Password" type="password" />
-          <Button variant="contained">Register</Button>
-          <Box>
-            <Typography>
-              You dont have account?
-              <Link to={"/login"}>Login</Link>
-            </Typography>
-          </Box>
-        </Paper>
-      </Container>
-    </>
-  );
+    return (
+        <>
+            <Container sx={{ my: "auto" }}>
+                <Paper
+                    elevation={4}
+                    sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 3,
+                        p: 4,
+                    }}
+                >
+                    <Typography variant="h2" sx={{ color: "primary.main" }}>
+                        Sign Up
+                    </Typography>
+
+                    <Divider>Continue your journey</Divider>
+
+                    <TextField
+                        label="Enter Your Name"
+                        type="text"
+                        value={userData.name}
+                        onChange={(e) => setUserData({ ...userData, name: e.target.value })}
+                    />
+
+                    <TextField
+                        label="Enter Your Email"
+                        type="email"
+                        value={userData.email}
+                        onChange={(e) => setUserData({ ...userData, email: e.target.value })}
+                    />
+
+                    <TextField
+                        label="Enter Your Password"
+                        type="password"
+                        value={userData.password}
+                        onChange={(e) => setUserData({ ...userData, password: e.target.value })}
+                    />
+
+                    <TextField
+                        label="Confirm Your Password"
+                        type="password"
+                        value={userData.confirmPassword}
+                        onChange={(e) => setUserData({ ...userData, confirmPassword: e.target.value })}
+                    />
+
+                    <Button variant="contained" onClick={handelSubmit}>Register</Button>
+
+                    <Box>
+                        <Typography>
+                            Already have an account?
+                            <Link to="/login"> Login</Link>
+                        </Typography>
+                    </Box>
+                </Paper>
+            </Container>
+        </>
+    );
 }
