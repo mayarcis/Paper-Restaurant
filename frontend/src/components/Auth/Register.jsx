@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import {useAuth} from "../Hooks/useAuth"; //import fun 
 
 export default function Register() {
+    
     const {register}=useAuth();
     const [userData, setUserData] = useState({
         name: "",

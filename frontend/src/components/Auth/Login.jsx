@@ -15,7 +15,7 @@ export default function Login() {
     });
 
     const handelSubmit = () => {
-         login();
+        login();
         setUserData({
             name: "",
             email: "",
