@@ -1,27 +1,26 @@
-import { AppBar, Box, Toolbar, Typography, IconButton, Menu, MenuList } from "@mui/material";
-import { useNavigate } from "react-router-dom";
 
+import { Box, AppBar, Toolbar, Typography, MenuList, MenuItem } from "@mui/material";
+import {useNavigate}  from "react-router-dom";
 export default function Header() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
+  return (
+    <AppBar position="static" sx={{ backgroundColor: "#d3bbbb" }}>
+      <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
 
-    return (
-        <AppBar position="static" sx={{ backgroundColor: "#456c73" }}>
-            <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
+        
+        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <Box component="img" src="favicon.svg" alt="logo" sx={{ width: 60 }} />
+          <Typography variant="h5">My Applaction</Typography>
+        </Box>
 
-                <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                    <Box component="img" src="favicon.svg" alt="logo" sx={{ width: 60 }} />
-                    <Typography variant="h6">My App</Typography>
-                </Box>
+        
+        <MenuList sx={{ display: "flex", flexDirection: "row" }}>
+          <MenuItem >Home</MenuItem>
+          <MenuItem >Contact</MenuItem>
+          <MenuItem >About</MenuItem>
+        </MenuList>
 
-                <Box>
-                    <Menu>
-                        <MenuItem onClick={() => navigate("/")}>Home</MenuItem>
-                        <MenuItem onClick={() => navigate("/contact")}>Contact</MenuItem>
-                        <MenuItem onClick={() => navigate("/about")}>About</MenuItem>
-                    </Menu>
-                </Box>
-
-            </Toolbar>
-        </AppBar>
-    );
+      </Toolbar>
+    </AppBar>
+  );
 }
