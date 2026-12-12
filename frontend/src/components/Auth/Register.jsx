@@ -3,16 +3,19 @@ import { Link } from "react-router-dom";
 import { Container, Paper, Typography, Divider, TextField, Button, Box, Alert } from "@mui/material";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import {useAuth} from "../Hooks/useAuth"; //import fun 
 
 export default function Register() {
+    const {register}=useAuth();
     const [userData, setUserData] = useState({
         name: "",
         email: "",
         password: "",
         confirmPassword: ""
     });
-    const handelSubmit=()=>{toast.success("Saved");
+    const handelSubmit=()=>{
         //reset data
+        register();//call the fun
         setUserData({
         name: "",
         email: "",
