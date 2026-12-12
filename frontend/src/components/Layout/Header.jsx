@@ -15,9 +15,10 @@ export default function Header() {
 
         
         <MenuList sx={{ display: "flex", flexDirection: "row" }}>
-          <MenuItem >Home</MenuItem>
-          <MenuItem >Contact</MenuItem>
-          <MenuItem >About</MenuItem>
+          <MenuItem onClick={() => navigate("/")}>Home</MenuItem>
+          <MenuItem onClick={() => navigate("/contact")}>Contact</MenuItem>
+          <MenuItem onClick={() => navigate("/login")}>Login</MenuItem>
+          <MenuItem onClick={() => navigate("/register")}>Register</MenuItem>
         </MenuList>
 
       </Toolbar>
