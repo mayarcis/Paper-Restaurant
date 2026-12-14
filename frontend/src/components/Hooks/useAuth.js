@@ -1,3 +1,4 @@
+
 import toast from "react-hot-toast";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -5,12 +6,16 @@ import { useNavigate } from "react-router-dom";
 export const useAuth = () => {
   const navigate = useNavigate();
 
-  //Register
+  // Register
   const [users, setUsers] = useState(
-    JSON.parse(localStorage.getItem("users")) || [],);
+    JSON.parse(localStorage.getItem("users")) || []
+  );
 
-  //Login
-  const [currentUser, setCurrentUser] = useState(JSON.parse(localStorage.getItem("currentUser")) || {});
+  // Login
+  const [currentUser, setCurrentUser] = useState(
+    JSON.parse(localStorage.getItem("currentUser")) || {}
+  );
+
   const register = ({ userData }) => {
     if (
       !userData.name ||
@@ -51,16 +56,14 @@ export const useAuth = () => {
 
     if (isExit) {
       toast.error("Email already exists, please login");
-      return
-      
+      return;
     }
-    
 
     const newUser = {
       name: userData.name,
       email: userData.email,
       password: userData.password,
-      role: "",
+      role: "user",
       id: Date.now(),
     };
 
@@ -73,35 +76,54 @@ export const useAuth = () => {
     toast.success("Account created Successfully, You Can Login");
 
     navigate("/login");
-
-    return;
   };
 
   const login = ({ userData }) => {
     try {
-      if (!userData.name || !userData.email || !userData.password) {
+      if (!userData.email || !userData.password) {
         toast.error("please fill all input fields");
         return;
       }
 
-      const isExit = users.find((user) => user.email === userData.email);
+      const isExit = users.find(
+        (user) => user.email === userData.email
+      );
 
       if (!isExit) {
         toast.error("You do not have accounts, please Register First");
         return;
       }
 
-      if (isExit.password !==userData.password) {
+      if (isExit.password !== userData.password) {
         toast.error("Password not correct");
         return;
       }
 
-      // Store it inside state and local storage
+      // Store current user
       setCurrentUser(isExit);
 
       localStorage.setItem("currentUser", JSON.stringify(isExit));
 
       toast.success("Login successful");
+
+      // Check user role
+      if (isExit.role === "user") {
+        navigate("/");
+      } else if (isExit.role === "admin") {
+        navigate("/admin/dashboard");
+      }
+
+    } catch (error) {
+      toast.error("Something went wrong");
+    }
+  };
+
+  const logout = () => {
+    try {
+      setCurrentUser({});
+      localStorage.removeItem("currentUser");
+
+      toast.success("Logout successful");
 
       navigate("/");
     } catch (error) {
@@ -109,12 +131,5 @@ export const useAuth = () => {
     }
   };
 
-  const logout = () => {
-    setCurrentUser({});
-    localStorage.removeItem("currentUser");
-    toast.success("Logout successful");
-    navigate("/login");
+  return { register, login, currentUser, logout };
 };
-
- return { register, login, currentUser, logout };
-}
