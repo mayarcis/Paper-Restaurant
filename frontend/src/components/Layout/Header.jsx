@@ -30,7 +30,7 @@ export default function Header() {
         <MenuList sx={{ display: "flex", flexDirection: "row" }}>
           <MenuItem onClick={() => navigate("/")}>Home</MenuItem>
 
-          <MenuItem onClick={() => navigate("/contact")}>Contact</MenuItem>
+          <MenuItem onClick={() => navigate("/Contact")}>Contact</MenuItem>
 
           {!currentUser || Object.keys(currentUser).length === 0 ? (
             <>
