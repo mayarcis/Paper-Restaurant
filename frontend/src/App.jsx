@@ -6,7 +6,7 @@ import { Toaster } from "react-hot-toast";
 import AdminDashboard from "./components/Admin/AdminDashboard";
 import Contact from "./Pages/contact";
 import AdminLayout from "./components/Admin/AdminLayout";
-import Test from "./components/Admin/Sidebar/Test";
+import MenageUser from "./components/Admin/Mange/User/MenageUser";
 
 function App() {
     return (
@@ -21,7 +21,7 @@ function App() {
                 {/*Admin Route*/}
                 <Route path="/admin" element={<AdminLayout />}>
                     <Route path="dashboard" element={<AdminDashboard />} />
-                    <Route path="test" element={<Test/>} />
+                    <Route path="user" element={<MenageUser/>} />
                 </Route>
             </Routes>
         </>

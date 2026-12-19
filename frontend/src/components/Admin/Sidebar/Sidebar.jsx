@@ -56,7 +56,7 @@ export default function Sidebar({ isOpen, handleToggle }) {
           <ListItem>
             <PeopleIcon />
             {isOpen && (
-              <ListItemButton onClick={() => navigate("/admin/test")}>
+              <ListItemButton onClick={() => navigate("/admin/user")}>
                 <ListItemText primary="Manage User" />
               </ListItemButton>
             )}
