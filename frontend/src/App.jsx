@@ -6,24 +6,26 @@ import { Toaster } from "react-hot-toast";
 import AdminDashboard from "./components/Admin/AdminDashboard";
 import Contact from "./Pages/contact";
 import AdminLayout from "./components/Admin/AdminLayout";
+import Test from "./components/Admin/Sidebar/Test";
 
 function App() {
-  return (
-    <>
-      <Toaster position="top-center" reverseOrder={false} />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/Contact" element={<Contact />} />
+    return (
+        <>
+            <Toaster position="top-center" reverseOrder={false} />
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/Contact" element={<Contact />} />
 
-        {/*Admin Route*/}
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route path="dashboard" element={<AdminDashboard />} />
-        </Route>
-      </Routes>
-    </>
-  );
+                {/*Admin Route*/}
+                <Route path="/admin" element={<AdminLayout />}>
+                    <Route path="dashboard" element={<AdminDashboard />} />
+                    <Route path="test" element={<Test/>} />
+                </Route>
+            </Routes>
+        </>
+    );
 }
 
 export default App;

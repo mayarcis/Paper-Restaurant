@@ -47,7 +47,7 @@ export default function Sidebar({ isOpen, handleToggle }) {
           <ListItem>
             <DashboardIcon />
             {isOpen && (
-              <ListItemButton onClick={() => navigate("/AdminDashboard")}>
+              <ListItemButton onClick={() => navigate("/admin/dashboard")}>
                 <ListItemText primary="Dashboard" />
               </ListItemButton>
             )}
@@ -56,7 +56,7 @@ export default function Sidebar({ isOpen, handleToggle }) {
           <ListItem>
             <PeopleIcon />
             {isOpen && (
-              <ListItemButton>
+              <ListItemButton onClick={() => navigate("/admin/test")}>
                 <ListItemText primary="Manage User" />
               </ListItemButton>
             )}

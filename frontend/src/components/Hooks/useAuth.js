@@ -110,7 +110,7 @@ export const useAuth = () => {
       if (isExit.role === "user") {
         navigate("/");
       } else if (isExit.role === "admin") {
-        navigate("/admin/dashboard");
+        navigate("/admin");
       }
 
     } catch (error) {
