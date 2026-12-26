@@ -75,7 +75,7 @@ export default function Login() {
             }
           />
 
-          <Button variant="contained" onClick={handelSubmit}>
+          <Button variant="contained"  onClick={()=>navigate("/admin")}>
             Login
           </Button>
           <Typography>You Dont Have Account</Typography>
