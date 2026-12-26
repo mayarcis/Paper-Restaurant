@@ -78,7 +78,7 @@ export const useAuth = () => {
     navigate("/login");
   };
 
-  const login = ({ userData }) => {
+  const login = async({ userData }) => {
     try {
       if (!userData.email || !userData.password) {
         toast.error("please fill all input fields");
@@ -110,15 +110,20 @@ export const useAuth = () => {
       if (isExit.role === "user") {
         navigate("/");
       } else if (isExit.role === "admin") {
-        navigate("/admin/dashboard");
+        navigate("/admin");
       }
 
     } catch (error) {
       toast.error("Something went wrong");
+      //syntax error
+      //api error
+    }
+    finally{
+      toast("Always Run")
     }
   };
 
-  const logout = () => {
+  const logout = async() => {
     try {
       setCurrentUser({});
       localStorage.removeItem("currentUser");
